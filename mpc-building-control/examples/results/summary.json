@@ -1,0 +1,16 @@
+{
+  "mpc": {
+    "electricity_kwh": 91.58467518872338,
+    "cost_currency": 18.743863502634643,
+    "comfort_violation_kh": 0.0,
+    "final_temperature_c": 20.0,
+    "peak_electric_kw": 2.0
+  },
+  "thermostat": {
+    "electricity_kwh": 95.75,
+    "cost_currency": 21.062499999999986,
+    "comfort_violation_kh": 0.33754604342724637,
+    "final_temperature_c": 21.24859156666551,
+    "peak_electric_kw": 2.0
+  }
+}

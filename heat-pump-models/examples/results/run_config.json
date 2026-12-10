@@ -1,0 +1,27 @@
+{
+  "brayton": {
+    "compressor_inlet_k": 293.15,
+    "hot_exchanger_gas_outlet_k": 423.15,
+    "pressure_ratio": 6.0,
+    "low_pressure_pa": 100000.0,
+    "mass_flow_kg_s": 0.2,
+    "cp_j_kg_k": 1005.0,
+    "gamma": 1.4,
+    "compressor_isentropic_efficiency": 0.85,
+    "expander_isentropic_efficiency": 0.9,
+    "motor_efficiency": 0.95,
+    "generator_efficiency": 0.95,
+    "auxiliary_kw": 0.1
+  },
+  "vapor_compression": {
+    "fluid": "R134a",
+    "evaporating_k": 278.15,
+    "condensing_k": 323.15,
+    "superheat_k": 5.0,
+    "subcool_k": 3.0,
+    "mass_flow_kg_s": 0.05,
+    "compressor_isentropic_efficiency": 0.75,
+    "motor_efficiency": 0.95,
+    "auxiliary_kw": 0.05
+  }
+}

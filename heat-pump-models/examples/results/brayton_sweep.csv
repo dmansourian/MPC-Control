@@ -1,0 +1,82 @@
+pressure_ratio,cop_electrical,status,reason
+2.0,nan,invalid,"Not a heat-pump operating point: require heat rejection, source absorption and positive net work"
+2.125,nan,invalid,"Not a heat-pump operating point: require heat rejection, source absorption and positive net work"
+2.25,nan,invalid,"Not a heat-pump operating point: require heat rejection, source absorption and positive net work"
+2.375,nan,invalid,"Not a heat-pump operating point: require heat rejection, source absorption and positive net work"
+2.5,nan,invalid,"Not a heat-pump operating point: require heat rejection, source absorption and positive net work"
+2.625,nan,invalid,"Not a heat-pump operating point: require heat rejection, source absorption and positive net work"
+2.75,nan,invalid,"Not a heat-pump operating point: require heat rejection, source absorption and positive net work"
+2.875,nan,invalid,"Not a heat-pump operating point: require heat rejection, source absorption and positive net work"
+3.0,nan,invalid,"Not a heat-pump operating point: require heat rejection, source absorption and positive net work"
+3.125,nan,invalid,"Not a heat-pump operating point: require heat rejection, source absorption and positive net work"
+3.25,nan,invalid,"Not a heat-pump operating point: require heat rejection, source absorption and positive net work"
+3.375,nan,invalid,"Not a heat-pump operating point: require heat rejection, source absorption and positive net work"
+3.5,nan,invalid,"Not a heat-pump operating point: require heat rejection, source absorption and positive net work"
+3.625,nan,invalid,"Not a heat-pump operating point: require heat rejection, source absorption and positive net work"
+3.75,nan,invalid,"Not a heat-pump operating point: require heat rejection, source absorption and positive net work"
+3.875,nan,invalid,"Not a heat-pump operating point: require heat rejection, source absorption and positive net work"
+4.0,nan,invalid,"Not a heat-pump operating point: require heat rejection, source absorption and positive net work"
+4.125,nan,invalid,"Not a heat-pump operating point: require heat rejection, source absorption and positive net work"
+4.25,nan,invalid,"Not a heat-pump operating point: require heat rejection, source absorption and positive net work"
+4.375,0.7661149090988756,valid,
+4.5,0.7991518301564369,valid,
+4.625,0.8288945774851676,valid,
+4.75,0.8557605689620236,valid,
+4.875,0.880102929713094,valid,
+5.0,0.9022220645202987,valid,
+5.125,0.9223748639713104,valid,
+5.25,0.9407820827347807,valid,
+5.375,0.9576342941500503,valid,
+5.5,0.9730967273278927,valid,
+5.625,0.9873132206988757,valid,
+5.75,1.0004094721702461,valid,
+5.875,1.0124957256851808,valid,
+6.0,1.0236690034286093,valid,
+6.125,1.0340149696252139,valid,
+6.25,1.0436094939767828,valid,
+6.375,1.0525199689407654,valid,
+6.5,1.0608064242716144,valid,
+6.625,1.0685224738001575,valid,
+6.75,1.075716122769358,valid,
+6.875,1.082430458768478,valid,
+7.0,1.0887042451030515,valid,
+7.125,1.0945724320702268,valid,
+7.25,1.1000665988981253,valid,
+7.375,1.1052153369155235,valid,
+7.5,1.1100445827371264,valid,
+7.625,1.1145779087966294,valid,
+7.75,1.1188367773692842,valid,
+7.875,1.1228407632465094,valid,
+8.0,1.126607749416586,valid,
+8.125,1.1301540994355062,valid,
+8.25,1.1334948096148176,valid,
+8.375,1.1366436436883836,valid,
+8.5,1.1396132522306615,valid,
+8.625,1.142415278772217,valid,
+8.75,1.1450604542827236,valid,
+8.875,1.1475586814590344,valid,
+9.0,1.1499191100587052,valid,
+9.125,1.152150204351829,valid,
+9.25,1.1542598036213259,valid,
+9.375,1.15625517651991,valid,
+9.5,1.1581430699875894,valid,
+9.625,1.1599297533439636,valid,
+9.75,1.1616210580925002,valid,
+9.875,1.1632224139075067,valid,
+10.0,1.1647388812170851,valid,
+10.125,1.1661751807456158,valid,
+10.25,1.1675357203361239,valid,
+10.375,1.1688246193353788,valid,
+10.5,1.1700457307918453,valid,
+10.625,1.171202661688052,valid,
+10.75,1.172298791403992,valid,
+10.875,1.1733372885862643,valid,
+11.0,1.1743211265784876,valid,
+11.125,1.1752530975516098,valid,
+11.25,1.1761358254578966,valid,
+11.375,1.1769717779192372,valid,
+11.5,1.1777632771488498,valid,
+11.625,1.1785125099951823,valid,
+11.75,1.179221537187751,valid,
+11.875,1.1798923018565788,valid,
+12.0,1.1805266373897216,valid,
