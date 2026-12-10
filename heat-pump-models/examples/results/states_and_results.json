@@ -1,0 +1,74 @@
+[
+  {
+    "cycle": "reversed_brayton",
+    "states": [
+      {
+        "state": 1,
+        "temperature_k": 293.15,
+        "pressure_pa": 100000.0
+      },
+      {
+        "state": 2,
+        "temperature_k": 523.707453867075,
+        "pressure_pa": 600000.0
+      },
+      {
+        "state": 3,
+        "temperature_k": 423.15,
+        "pressure_pa": 600000.0
+      },
+      {
+        "state": 4,
+        "temperature_k": 270.5634967643527,
+        "pressure_pa": 100000.0
+      }
+    ],
+    "heating_kw": 20.21204822728207,
+    "source_heat_kw": 4.539887150365105,
+    "compressor_shaft_kw": 46.34204822728207,
+    "expander_shaft_kw": 30.669887150365106,
+    "net_shaft_kw": 15.672161076916964,
+    "electrical_kw": 19.74471060429218,
+    "cop_shaft": 1.2896784386074085,
+    "cop_electrical": 1.0236690034286093,
+    "first_law_residual_kw": 3.552713678800501e-15
+  },
+  {
+    "cycle": "vapor_compression",
+    "fluid": "R134a",
+    "states": [
+      {
+        "state": 1,
+        "temperature_k": 283.150000000036,
+        "pressure_pa": 349658.6078613138,
+        "enthalpy_j_kg": 406070.7039658923
+      },
+      {
+        "state": 2,
+        "temperature_k": 340.6000766558689,
+        "pressure_pa": 1317905.4900117076,
+        "enthalpy_j_kg": 443873.6831522009
+      },
+      {
+        "state": 3,
+        "temperature_k": 320.1499999703412,
+        "pressure_pa": 1317905.4900117076,
+        "enthalpy_j_kg": 266963.2677077109
+      },
+      {
+        "state": 4,
+        "temperature_k": 278.15000000000003,
+        "pressure_pa": 349658.6078613138,
+        "enthalpy_j_kg": 266963.2677077109
+      }
+    ],
+    "heating_kw": 8.8455207722245,
+    "source_heat_kw": 6.95537181290907,
+    "compressor_shaft_kw": 1.8901489593154286,
+    "net_shaft_kw": 1.8901489593154286,
+    "electrical_kw": 2.039630483489925,
+    "cop_shaft": 4.679800884808654,
+    "cop_electrical": 4.336825147410675,
+    "first_law_residual_kw": 1.1102230246251565e-15
+  }
+]
