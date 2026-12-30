@@ -1,9 +1,9 @@
 """A teaching example: estimate indoor illuminance at unseen blind angles."""
+
 import numpy as np
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_absolute_error, mean_squared_error
 from sklearn.neural_network import MLPRegressor
-from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 
@@ -13,7 +13,9 @@ def synthetic_daylight():
     angles = np.arange(0, 91, 5)
     sunlight = np.sin(np.pi * (hours - 6) / 12)
     transmission = 0.1 + 0.7 * np.cos(np.radians(angles)) ** 2
-    lux = 600 * sunlight[:, None] * transmission[None, :]
+    lux = []
+    for light in sunlight:
+        lux.append(600 * light * transmission)
     return sunlight, angles, lux
 
 
@@ -25,32 +27,52 @@ def report(name, actual, predicted):
 
 def main():
     light, angles, lux = synthetic_daylight()
-    # Keep 0, 10, ..., 90 degrees. Hide 5, 15, ..., 85 at every time.
-    known = angles % 10 == 0
-    actual = lux[:, ~known].ravel()
-    baseline = np.array([
-        np.interp(angles[~known], angles[known], row[known]) for row in lux
-    ])
+    train_x = []
+    train_y = []
+    test_x = []
+    test_y = []
+    baseline = []
+    for i in range(len(light)):
+        known_angles = []
+        known_lux = []
+        hidden_angles = []
+        for j in range(len(angles)):
+            angle = angles[j]
+            value = lux[i][j]
+            if angle % 10 == 0:
+                train_x.append([light[i], angle])
+                train_y.append(value / 1000)
+                known_angles.append(angle)
+                known_lux.append(value)
+            else:
+                test_x.append([light[i], angle])
+                test_y.append(value)
+                hidden_angles.append(angle)
+        estimate = np.interp(hidden_angles, known_angles, known_lux)
+        baseline.extend(estimate)
+
+    forest = RandomForestRegressor(n_estimators=50, random_state=7)
+    forest.fit(train_x, train_y)
+    forest_lux = 1000 * forest.predict(test_x)
+
+    scaler = StandardScaler()
+    train_scaled = scaler.fit_transform(train_x)
+    test_scaled = scaler.transform(test_x)
+    network = MLPRegressor(
+        hidden_layer_sizes=(20, 10),
+        activation="tanh",
+        solver="lbfgs",
+        max_iter=2000,
+        random_state=7,
+    )
+    network.fit(train_scaled, train_y)
+    network_lux = 1000 * network.predict(test_scaled)
+
     print("Synthetic example only | held-out angles at known times")
     print("Model                   MAE (lux)  RMSE (lux)")
-    report("Linear interpolation", actual, baseline.ravel())
-
-    # Each sample has two inputs: available light and blind angle.
-    brightness, tilt = np.meshgrid(light, angles, indexing="ij")
-    inputs = np.column_stack((brightness.ravel(), tilt.ravel()))
-    train = np.tile(known, len(light))
-    models = {
-        "Random forest": RandomForestRegressor(n_estimators=50, random_state=7),
-        "Neural network": make_pipeline(
-            StandardScaler(),
-            MLPRegressor(hidden_layer_sizes=(20, 10), activation="tanh",
-                         solver="lbfgs", max_iter=2000, random_state=7)),
-    }
-    for name, model in models.items():
-        # Fit in kilolux, then convert predictions back to lux.
-        model.fit(inputs[train], lux.ravel()[train] / 1000)
-        predicted = 1000 * model.predict(inputs[~train])
-        report(name, actual, predicted)
+    report("Linear interpolation", test_y, baseline)
+    report("Random forest", test_y, forest_lux)
+    report("Neural network", test_y, network_lux)
 
 
 if __name__ == "__main__":

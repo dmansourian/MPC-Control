@@ -17,7 +17,8 @@ class Building:
 
     @property
     def a(self):
-        return math.exp(-self.step_hours / (self.resistance_k_per_kw * self.capacity_kwh_per_k))
+        time_constant = self.resistance_k_per_kw * self.capacity_kwh_per_k
+        return math.exp(-self.step_hours / time_constant)
 
     @property
     def b(self):
@@ -26,8 +27,10 @@ class Building:
     def step(self, temperature_c, outdoor_c, heat_kw, gains_kw=0.0):
         """Exact ZOH update for piecewise-constant outdoor temperature and heat."""
         values = (temperature_c, outdoor_c, heat_kw, gains_kw)
-        if not all(math.isfinite(x) for x in values):
-            raise ValueError("State and inputs must be finite")
+        for value in values:
+            if not math.isfinite(value):
+                raise ValueError("State and inputs must be finite")
         if not 0 <= heat_kw <= self.heater_max_kw:
             raise ValueError("Heat input outside actuator bounds")
-        return self.a * temperature_c + (1 - self.a) * outdoor_c + self.b * (heat_kw + gains_kw)
+        free_temperature = self.a * temperature_c + (1 - self.a) * outdoor_c
+        return free_temperature + self.b * (heat_kw + gains_kw)
