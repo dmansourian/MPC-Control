@@ -1,6 +1,6 @@
 import argparse
 import csv
-import json
+from .excel import read_inputs, save_results
 import platform
 from dataclasses import asdict
 from pathlib import Path
@@ -107,30 +107,27 @@ def run(config, output):
     output.mkdir(parents=True, exist_ok=True)
     with (output / "timeseries.csv").open("w", newline="") as f:
         writer = csv.writer(f)
-        writer.writerow(
-            [
-                "controller",
-                "time_start_h",
-                "outdoor_c",
-                "price_currency_per_kwh",
-                "temperature_start_c",
-                "temperature_end_c",
-                "heat_kw",
-                "electricity_kwh",
-                "cost_currency",
-                "comfort_violation_k",
-            ]
-        )
+        headers = [
+            "controller",
+            "time_start_h",
+            "outdoor_c",
+            "price_currency_per_kwh",
+            "temperature_start_c",
+            "temperature_end_c",
+            "heat_kw",
+            "electricity_kwh",
+            "cost_currency",
+            "comfort_violation_k",
+        ]
+        writer.writerow(headers)
         writer.writerows(rows)
-    (output / "summary.json").write_text(json.dumps(summary, indent=2))
-    (output / "run_config.json").write_text(json.dumps(config, indent=2))
     versions = {
         "python": platform.python_version(),
         "numpy": np.__version__,
         "scipy": scipy.__version__,
         "matplotlib": matplotlib.__version__,
     }
-    (output / "environment.json").write_text(json.dumps(versions, indent=2))
+    save_results(output / "summary.xlsx", config, versions, summary, headers, rows)
     fig, axes = plt.subplots(3, 1, figsize=(10, 8), sharex=True, layout="constrained")
     state_time = np.arange(n + 1) * model.step_hours
     for name, (temperatures, heating) in trajectories.items():
@@ -154,11 +151,11 @@ def main():
     parser = argparse.ArgumentParser(
         description="Thermal MPC versus thermostat; synthetic perfect forecasts"
     )
-    parser.add_argument("--config", default="configs/default.json")
+    parser.add_argument("--config", default="configs/default.xlsx")
     parser.add_argument("--output", default="outputs")
     args = parser.parse_args()
-    summary = run(json.loads(Path(args.config).read_text()), args.output)
-    print(json.dumps(summary, indent=2))
+    summary = run(read_inputs(args.config), args.output)
+    print("Results saved to", Path(args.output) / "summary.xlsx")
 
 
 if __name__ == "__main__":

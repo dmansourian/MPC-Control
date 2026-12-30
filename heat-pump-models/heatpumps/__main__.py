@@ -1,6 +1,6 @@
 import argparse
 import csv
-import json
+from .excel import read_inputs, save_results
 import platform
 from dataclasses import replace
 from pathlib import Path
@@ -19,15 +19,12 @@ def run(config, output):
     results = [reversed_brayton(b), vapor_compression(v)]
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
-    (output / "states_and_results.json").write_text(json.dumps(results, indent=2))
-    (output / "run_config.json").write_text(json.dumps(config, indent=2))
     versions = {
         "python": platform.python_version(),
         "numpy": np.__version__,
         "CoolProp": CoolProp.__version__,
         "matplotlib": matplotlib.__version__,
     }
-    (output / "environment.json").write_text(json.dumps(versions, indent=2))
     fields = [
         "cycle",
         "heating_kw",
@@ -53,6 +50,7 @@ def run(config, output):
         writer = csv.writer(f)
         writer.writerow(["pressure_ratio", "cop_electrical", "status", "reason"])
         writer.writerows(rows)
+    save_results(output / "states_and_results.xlsx", config, versions, results, rows)
     fig, axes = plt.subplots(1, 2, figsize=(11, 4), layout="constrained")
     ratios = []
     efficiencies = []
@@ -90,12 +88,12 @@ def main():
     parser = argparse.ArgumentParser(
         description="Two educational heat-pump cycle examples; SI units"
     )
-    parser.add_argument("--config", default="configs/default.json")
+    parser.add_argument("--config", default="configs/default.xlsx")
     parser.add_argument("--output", default="outputs")
     args = parser.parse_args()
-    config = json.loads(Path(args.config).read_text())
+    config = read_inputs(args.config)
     summary = run(config, args.output)
-    print(json.dumps(summary, indent=2))
+    print("Results saved to", Path(args.output) / "states_and_results.xlsx")
 
 
 if __name__ == "__main__":

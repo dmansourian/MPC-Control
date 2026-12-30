@@ -20,11 +20,17 @@ python -m venv .venv
 # macOS/Linux instead:
 # source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m heatpumps --config configs/default.json --output outputs
+python -m heatpumps --config configs/default.xlsx --output outputs
 python -m unittest discover -s tests -v
 ```
 
 If activation is unavailable on Windows, invoke `.venv\Scripts\python.exe` directly. No CoolProp license server or REFPROP installation is needed for these examples.
+
+## Excel workflow
+
+Edit the blue cells in column C of [default.xlsx](configs/default.xlsx). Keep the section and parameter names unchanged. Enter numbers directly, save the file and rerun the command above. Close the output workbook before rerunning.
+
+[Open the sample results](examples/results/states_and_results.xlsx). Each workbook contains the results, a copy of the inputs and software versions. These are snapshots calculated by Python. Changing a result sheet does not rerun the model.
 
 ## Sample cases
 
@@ -36,13 +42,12 @@ The vapor-compression case uses 5 C evaporation, 50 C condensation, 5 K superhea
 
 ## Outputs
 
-- `states_and_results.json`: state points, duties, powers and COPs.
+- `states_and_results.xlsx`: state points, duties, powers and COPs.
 - `summary.csv`: principal results and first-law residuals.
 - `brayton_sweep.csv`: pressure-ratio sensitivity; invalid heat-pump points are marked with a reason.
 - `sensitivity.png`: separate parameter sweeps for each cycle.
-- `run_config.json`, `environment.json`: inputs and dependency versions for the run.
 
-The complete executed example is in `examples/results/`. Edit `configs/default.json` and run again to create your own output directory.
+The complete executed example is in `examples/results/`. Edit `configs/default.xlsx` and run again to create your own output directory.
 
 ## Model boundaries
 
@@ -63,5 +68,3 @@ The temperature sweeps are sensitivity examples with fixed assumptions, not opti
 - [CoolProp high-level API and property definitions](https://coolprop.org/coolprop/HighLevelAPI.html).
 - [CoolProp examples](https://coolprop.org/coolprop/examples.html).
 - [Tran & Stathopoulos (2025), dynamic Brayton modelling](https://doi.org/10.1016/j.applthermaleng.2025.126536): research context only. This project does **not** reproduce or validate against that paper.
-
-Prepared for Mohammad Mansourian. Source code is original; thermodynamic properties are calculated using installed CoolProp. No redistribution license has been selected for this project.

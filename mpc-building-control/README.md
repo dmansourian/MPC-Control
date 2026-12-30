@@ -17,11 +17,17 @@ python -m venv .venv
 # macOS/Linux instead:
 # source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m mpc_demo --config configs/default.json --output outputs
+python -m mpc_demo --config configs/default.xlsx --output outputs
 python -m unittest discover -s tests -v
 ```
 
 If PowerShell does not allow activation, run `.venv\Scripts\python.exe` instead of `python`; changing execution policy is not necessary.
+
+## Excel workflow
+
+Edit the blue cells in column C of [default.xlsx](configs/default.xlsx). Keep the section and parameter names unchanged. Enter numbers directly, save the file and rerun the command above. Close the output workbook before rerunning.
+
+[Open the sample results](examples/results/summary.xlsx). Each workbook contains the results, a copy of the inputs and software versions. These are snapshots calculated by Python. Changing a result sheet does not rerun the model.
 
 ## Sample problem
 
@@ -35,13 +41,13 @@ The same ramp limit applies to the thermostat. Its hysteresis thresholds sit 0.2
 
 - `mpc_demo/model.py`: continuous 1R1C model and exact zero-order-hold update.
 - `mpc_demo/controller.py`: condensed prediction matrices, LP, soft comfort limits and actuator constraints.
-- `mpc_demo/__main__.py`: closed-loop example, baseline, CSV/JSON export and plotting.
-- `configs/default.json`: editable parameters with explicit units.
+- `mpc_demo/__main__.py`: closed-loop example, baseline, CSV/Excel export and plotting.
+- `configs/default.xlsx`: editable parameters with explicit units.
 - `docs/formulation.md`: equations, objective and indexing.
 - `tests/`: physical equilibrium, rollout consistency, bounds, price shifting and infeasible-comfort tests.
 - `examples/results/`: actual example outputs, including software versions and the configuration used.
 
-Running the example produces `timeseries.csv`, `summary.json`, `comparison.png`, `run_config.json` and `environment.json`. Heat is in kW; electricity is in kWh; temperatures are in C. The CSV contains both start- and end-of-interval temperatures to avoid a one-step plotting ambiguity.
+Running the example produces `timeseries.csv`, `summary.xlsx`, `comparison.png`. Heat is in kW; electricity is in kWh; temperatures are in C. The CSV contains both start- and end-of-interval temperatures to avoid a one-step plotting ambiguity.
 
 ## Interpretation and limits
 
@@ -53,5 +59,3 @@ The model omits humidity, multiple zones, solar gains, measured disturbances, de
 
 - [SciPy HiGHS linear programming interface](https://docs.scipy.org/doc/scipy/reference/optimize.linprog-highs.html).
 - The thermal balance and optimization formulation are documented in this project. This is an original teaching example, not a reproduction of a published building experiment.
-
-Prepared for Mohammad Mansourian. No third-party source code has been copied into this project. No redistribution license has been selected.
